@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gloria's Special Surprise 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        overflow-x: hidden;
+        min-height: 200vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background: url('images/background.jpg') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    h1 {
+        margin-top: 60px;
+        color: white;
+        font-size: 2.3rem;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+        z-index: 2;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        background: white;
+        color: #e91e63;
+        transition: 0.3s;
+        margin-top: 20px;
+        z-index: 2;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background: #ffe6f0;
+    }
+
+    .surprise {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        margin-top: 40px;
+        max-width: 80%;
+        z-index: 2;
+        color: white;
+    }
+
+    .surprise img {
+        max-width: 65%;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+    .message {
+        font-size: 1.3rem;
+        line-height: 1.8;
+        opacity: 0;
+        transition: opacity 2s ease;
+        text-shadow: 1px 1px 8px rgba(0,0,0,0.6);
+    }
+
+    /* Falling Flowers */
+    .flower {
+        position: fixed;
+        top: -50px;
+        width: 30px;
+        height: 30px;
+        background-image: url('images/flower.png');
+        background-size: cover;
+        animation: fall linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+</style>
+</head>
+
+<body>
+
+<h1>Gloria 💖 This Is For You</h1>
+<button id="surpriseBtn">Click For Your Surprise ✨</button>
+
+<div class="surprise" id="surpriseContent">
+
+    <!-- Single Image -->
+    <img src="images/image1.jpg" alt="Special Memory">
+
+    <!-- Sweet Words -->
+    <div class="message" id="sweetMessage">
+        Gloria,  
+        <br><br>
+        You are one of the most beautiful souls I have ever known.  
+        Your smile brings light to dark days,  
+        your laughter is my favorite melody,  
+        and your presence makes everything feel special.  
+        <br><br>
+        May you always remember how amazing, strong,  
+        and truly wonderful you are.  
+        <br><br>
+        You deserve happiness, peace, and endless joy 💕  
+    </div>
+
+</div>
+
+<script>
+
+const btn = document.getElementById("surpriseBtn");
+const surprise = document.getElementById("surpriseContent");
+const image = surprise.querySelector("img");
+const message = document.getElementById("sweetMessage");
+
+btn.addEventListener("click", () => {
+    surprise.style.display = "flex";
+    btn.style.display = "none";
+
+    setTimeout(() => {
+        image.style.opacity = "1";
+    }, 500);
+
+    setTimeout(() => {
+        message.style.opacity = "1";
+    }, 1500);
+});
+
+// Create falling flowers
+for (let i = 0; i < 30; i++) {
+    let flower = document.createElement("div");
+    flower.className = "flower";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (5 + Math.random() * 5) + "s";
+    flower.style.width = (20 + Math.random() * 25) + "px";
+    flower.style.height = flower.style.width;
+    document.body.appendChild(flower);
+}
+
+// Scroll parallax effect
+window.addEventListener("scroll", () => {
+    let scrollY = window.scrollY;
+    image.style.transform = `translateY(${scrollY * 0.1}px)`;
+});
+
+</script>
+
+</body>
+</html>
